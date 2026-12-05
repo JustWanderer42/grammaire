@@ -265,7 +265,7 @@ onAuthStateChanged(auth, async u => {
     });
   } else {
     S.attachRemote(null);
-    if (!localStorage.getItem("grammaire-mode")) showWelcome();
+    showWelcome(); // an account is required
   }
   if (!sess) render();
 });
@@ -276,8 +276,7 @@ function showWelcome() {
   w.innerHTML = `<img src="icon-512.png" alt=""><h1>Grammaire</h1>
     <p>French tenses, pronouns, every rule you keep forgetting and the 500 most common words – with a tracker for what you know.</p>
     <div style="height:22px"></div>
-    <button class="btn white" data-act="signin">Sign in with Google</button>
-    <button class="link" data-act="local">Continue without an account</button>`;
+    <button class="btn white" data-act="signin">Sign in with Google</button>`;
   document.body.append(w);
 }
 
@@ -924,8 +923,7 @@ function drawSummary() {
 // ───────── actions
 const acts = {
   signin: () => signIn(),
-  local: () => { localStorage.setItem("grammaire-mode", "local"); $(".welcome")?.remove(); },
-  signout: async () => { await signOut(auth); localStorage.setItem("grammaire-mode", "local"); toast("Signed out – progress stays on this device."); render(); },
+  signout: async () => { await signOut(auth); },
   review: () => startSession(dueIds().slice(0, 20), { title: "Review" }),
   learn: el => { const t = el.dataset.t; startSession(chooseIds(verbIds(ALL_VERBS.slice(0, 25), [t]), 15), { title: V.TENSE[t].name }); },
   "learn-words": el => startSession(chooseIds(wordIds("fr-en", BANDS[+el.dataset.b]), 15), { intro: false }),

@@ -1,5 +1,5 @@
 // Keeps the app usable offline. Network first so updates show up straight away; cache as fallback.
-const CACHE = "grammaire-v2";
+const CACHE = "grammaire-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "verbs.js", "grammar.js", "combo.js", "words.js", "sentences.js", "store.js", "firebase-config.js",
   "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
